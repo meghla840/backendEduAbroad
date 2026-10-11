@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check setup | Edu Abroad</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#0f2a57;color:#1f2937;margin:0;padding:20px}
+.box{max-width:560px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{margin:0 0 4px;font-size:22px;color:#1b3168}p.s{margin:0 0 16px;color:#6b7280;font-size:14px}
+.r{display:flex;gap:10px;padding:10px 0;border-top:1px solid #eef0f4}.r b{display:block}.r small{color:#6b7280;display:block}
+.i{flex:0 0 26px;font-size:18px}.fix{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:14px;color:#9a3412}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:12px;margin:6px 0;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#1b3168;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#out{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.ok{background:#ecfdf5;color:#065f46}.no{background:#fef2f2;color:#991b1b}
+a{color:#1b3168;font-weight:700}
+</style></head><body><div class="box">
+<h1>Setup check</h1><p class="s">Finds out why admin login is not working. Delete this page (and admin-setup.html) when everything works.</p>
+<div id="steps"></div>
+<h2 style="font-size:17px;margin:18px 0 4px;color:#1b3168">Try the admin login here</h2>
+<input id="e" type="email" placeholder="Admin email" autocomplete="username">
+<input id="p" type="password" placeholder="Password" autocomplete="current-password">
+<button id="go">Test login</button><div id="out"></div>
+<p class="s" style="margin-top:14px"><a href="login.html">Back to login page</a></p>
+</div>
+<script src="js/app-data.js"></script>
+<script>
+(function(){
+  var steps=document.getElementById('steps'),out=document.getElementById('out');
+  function row(ok,title,detail,fix){steps.insertAdjacentHTML('beforeend','<div class="r"><span class="i">'+(ok===true?'\u2705':ok===false?'\u274C':'\u2139\uFE0F')+'</span><div><b>'+title+'</b>'+(detail?'<small>'+detail+'</small>':'')+(fix?'<div class="fix">'+fix+'</div>':'')+'</div></div>')}
+  var url=EduAuth.sheetsUrl||'';
+  if(!EduAuth.cloud){
+    row(null,'Mode: demo (no Google Sheet connected)','<code>SHEETS_API_URL</code> in js/app-data.js is empty, so data stays in this browser only.','Demo admin login:<br><b>admin@eduabroad.com</b> / <b>Admin@123</b><br>To use the Google Sheet, paste your Web App URL in js/app-data.js (see SETUP-GOOGLE-SHEETS.md). After that, ONLY the admin email and password from Code.gs work.');
+    return;
+  }
+  row(true,'Mode: Google Sheet',url.length>60?url.slice(0,57)+'...':url);
+  if(!/\/exec$/.test(url)) row(false,'URL does not end with /exec','','Use the "Web app" URL from Deploy > Manage deployments. It must end with <b>/exec</b> (not /dev).');
+  fetch(url+'?action=ping',{redirect:'follow'}).then(function(r){return r.text()}).then(function(t){
+    var j;try{j=JSON.parse(t)}catch(e){row(false,'The URL did not answer with data','It returned a web page instead of JSON.','Open Deploy > Manage deployments > edit (pencil) > Who has access: <b>Anyone</b> > Version: <b>New version</b> > Deploy. Then copy the Web app URL again.');return}
+    row(true,'Google Sheet backend is reachable');
+    if(j.ready) row(true,'An admin account exists','Admin sign-up is closed. Log in with the admin email and password.');
+    else if(j.adminSetupOpen===true) row(false,'There is no admin account yet','The sheet is connected, but nobody has created the admin account.','Open <a href="admin-setup.html"><b>admin-setup.html</b></a> on your website and create the admin account. It works only once.');
+    else row(null,'Old Code.gs detected','Paste the newest google-sheets/Code.gs into Apps Script and deploy a New version.');
+  },function(){row(false,'Could not reach the Google Sheet backend','Network error or blocked request.','Check the internet connection and that the URL in js/app-data.js is the Web app URL.')});
+  document.getElementById('go').onclick=function(){
+    var b=this;b.disabled=true;b.textContent='Checking...';out.style.display='none';
+    EduAuth.login(document.getElementById('e').value.trim(),document.getElementById('p').value).then(function(r){
+      b.disabled=false;b.textContent='Test login';out.style.display='block';
+      if(r&&r.ok){out.className='ok';out.innerHTML='Login works. Role: <b>'+r.user.role+'</b>. '+(r.user.role==='admin'?'<a href="admin-dashboard.html">Open the admin dashboard</a>':'This account is not an admin.')}
+      else{out.className='no';out.textContent=(r&&r.error)||'Login failed.'}
+    });
+  };
+})();
+</script></body></html>

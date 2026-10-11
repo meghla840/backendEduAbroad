@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Portal | Edu Abroad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1c3168;--b:#2f58c4;--c:#00a2e8}*{box-sizing:border-box;margin:0;padding:0}body{font:400 15px/1.6 Roboto,sans-serif;color:#1c3168;background:#eef2fa;min-height:100vh}a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem 1rem;color:#fff;background:radial-gradient(circle at 100% 0,rgba(0,162,232,.3),transparent 50%),linear-gradient(170deg,#21408a,#1c3168 45%,#12214b)}
+.sb img{height:34px;margin:0 .6rem 1.6rem}.sb nav a,.sb button{display:flex;align-items:center;gap:.8rem;width:100%;padding:.75rem 1rem;margin-bottom:.3rem;border:0;border-radius:16px;background:none;color:#dbe9ff;font:700 14px Roboto,sans-serif;cursor:pointer;transition:.3s;text-align:left}.sb nav a:hover,.sb button:hover{background:rgba(255,255,255,.1);transform:translateX(4px)}.sb nav a.on{background:linear-gradient(90deg,#00a2e8,#2f58c4);color:#fff;box-shadow:0 10px 22px rgba(0,162,232,.3)}
+.mn{padding:1.6rem 2rem 3rem;max-width:1100px;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.6rem;gap:1rem}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.1}h1{font-size:2.6rem}h2{font-size:1.7rem;margin-bottom:1rem}h3{font-size:1.3rem}.k{font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--c)}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--c),var(--b));box-shadow:0 8px 18px rgba(0,162,232,.35)}
+.pn{display:none}.pn.on{display:block;animation:up .45s both}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.c{background:#fff;border-radius:24px;padding:1.5rem;box-shadow:0 14px 34px rgba(28,49,104,.08);border:1px solid #e3ebf8}.g{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:1.2rem}
+.hero{color:#fff;border:0;background:radial-gradient(circle at 90% 0,rgba(255,255,255,.22),transparent 45%),linear-gradient(135deg,#2f58c4,#12214b);margin-bottom:1.2rem}.hero p{color:rgba(255,255,255,.85)}
+.big{font:700 2.4rem/1 'Cormorant Garamond',serif}.lb{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#7a88a8;margin-bottom:.4rem}
+.tr{display:flex;justify-content:space-between;position:relative;margin:1.6rem 0 .6rem}.tr::before{content:"";position:absolute;left:12px;right:12px;top:12px;border-top:2px dashed #c6d1e8}.tr .f{position:absolute;left:12px;top:11px;height:3px;background:linear-gradient(90deg,var(--b),var(--c));transition:width .8s}
+.st{position:relative;z-index:1;text-align:center;flex:1;font-size:11.5px;font-weight:700;color:#7a88a8}.st i{display:grid;place-items:center;margin:0 auto .4rem;width:26px;height:26px;border-radius:50%;background:#e3ebf8;font-style:normal;font-size:12px}.st.d{color:var(--n)}.st.d i{background:var(--b);color:#fff}.st.n i{background:var(--c);color:#fff;box-shadow:0 0 0 6px rgba(0,162,232,.2)}
+.dr{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid #eef2fa}.dr:last-child{border:0}.ch{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px}.not_uploaded{background:#f1f5f9;color:#64748b}.pending{background:#fef9c3;color:#a16207}.verified{background:#dcfce7;color:#15803d}.rejected{background:#fee2e2;color:#b91c1c}
+.bt{display:inline-flex;align-items:center;gap:.6rem;border:0;cursor:pointer;font:800 13px Roboto,sans-serif;color:#fff;padding:.7rem 1.3rem;border-radius:99px;background:linear-gradient(135deg,var(--c),var(--b));box-shadow:0 10px 22px rgba(0,162,232,.3);transition:.3s}.bt:hover{transform:translateY(-2px)}.bt.w{background:#fff;color:var(--n)}.sm{padding:.45rem 1rem;font-size:12px}
+.pr{display:grid;gap:.2rem 2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pr div{padding:.8rem 0;border-bottom:1px solid #eef2fa}.pr b{display:block;font-size:15px}
+.mb{display:none;position:fixed;top:12px;left:12px;z-index:30;width:42px;height:42px;border:0;border-radius:12px;background:var(--n);color:#fff;font-size:20px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.sb{position:fixed;z-index:25;width:260px;transform:translateX(-100%);transition:.35s}.sb.o{transform:none}.mb{display:block}.mn{padding:4.2rem 1rem 2rem}h1{font-size:2rem}}
+</style></head><body>
+<button class="mb" id="mb">&#9776;</button>
+<div class="app"><aside class="sb" id="sb"><div><a href="index.html"><img src="images/logo_white.png" alt="Edu Abroad"></a><nav id="nv"><a href="#overview" class="on">&#9673; Overview</a><a href="#documents">&#128196; My Documents</a><a href="#check">&#9989; Document Check</a><a href="#profile">&#128100; Profile</a><a href="Appointment-form.html">&#128197; Book Appointment</a></nav></div><div><a href="index.html" style="display:block;padding:.6rem 1rem;color:#9fb6e6;font-size:13px">&larr; Back to site</a><button id="lo">&#10162; Log out</button></div></aside>
+<main class="mn"><div class="top"><div><p class="k">Client portal</p><h1 id="hi">Welcome</h1></div><div class="av" id="av">E</div></div>
+<section class="pn on" id="p-overview"><div class="c hero"><p class="k" style="color:#7fd6ff">Your application</p><h2 id="stn" style="font-size:2.2rem;margin:.2rem 0">&mdash;</h2><p id="std">Your counselor updates this as you move forward.</p><div class="tr" id="tr"></div></div>
+<div class="g"><div class="c"><p class="lb">Documents verified</p><p class="big" id="k1">0</p></div><div class="c"><p class="lb">Waiting for review</p><p class="big" id="k2">0</p></div><div class="c"><p class="lb">Need re-upload</p><p class="big" id="k3" style="color:#b91c1c">0</p></div><div class="c"><p class="lb">Plan</p><p class="big" id="k4">Free</p></div></div>
+<div class="c"><h3 style="margin-bottom:.8rem">Next steps</h3><div id="nx"></div></div></section>
+<section class="pn" id="p-documents"><h2>My documents</h2><div class="c" id="dl"></div><p style="margin-top:1rem;font-size:13px;color:#7a88a8">Upload clear, readable scans. Your counselor reviews each file and tells you if anything needs to be re-uploaded.</p></section>
+<section class="pn" id="p-check"><h2>Document check</h2><div class="c"><p class="lb">AI document check</p><h3>Compare your documents for mismatches</h3><p style="margin:.6rem 0 1.2rem;color:#5b6578">Upload your documents and get a match or mismatch report before you apply.</p><p id="ck" style="margin-bottom:1.2rem;font-weight:700"></p><a class="bt" href="document-check.html">Open document check &rarr;</a></div></section>
+<section class="pn" id="p-profile"><h2>My profile</h2><div class="c"><div class="pr" id="pf"></div><div style="margin-top:1.4rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="bt" href="Appointment-form.html">Book appointment</a><a class="bt w" style="border:1.5px solid #d5def0;box-shadow:none" href="contact.html">Contact support</a></div></div></section>
+</main></div>
+<input type="file" id="fi" hidden accept=".pdf,.jpg,.jpeg,.png">
+<script>
+(function(){var $=function(i){return document.getElementById(i)},sb=$('sb'),nv=$('nv');
+function go(n){var h=(typeof n=='string'?n:(location.hash||'#overview').slice(1));if(!$('p-'+h))h='overview';[].forEach.call(document.querySelectorAll('.pn'),function(p){p.classList.toggle('on',p.id=='p-'+h)});[].forEach.call(nv.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+h)});sb.classList.remove('o')}
+addEventListener('hashchange',go);document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var n=a.getAttribute('href').slice(1);if(!$('p-'+n))return;e.preventDefault();go(n);scrollTo(0,0)});
+$('mb').addEventListener('click',function(e){e.stopPropagation();sb.classList.toggle('o')});
+document.addEventListener('click',function(e){if(sb.classList.contains('o')&&!sb.contains(e.target))sb.classList.remove('o')});
+$('lo').addEventListener('click',function(){try{EduAuth.logout()}catch(_){}location.href='index.html'});
+window.note=function(){document.querySelector('.mn').insertAdjacentHTML('afterbegin','<div class="c" style="margin-bottom:1rem;background:#fff7e0;border-color:#f3dd9c">js/app-data.js was not loaded, so your data cannot show. Open this page from your site folder.</div>')};
+go()})();
+</script>
+<script src="js/app-data.js"></script><script>
+(function(){if(!window.EduAuth){window.note();return}var u=EduAuth.requireRole('client','login.html');if(!u)return;
+var $=function(i){return document.getElementById(i)},S=EduAuth.APPLICATION_STAGES||[],T=EduAuth.DOCUMENT_TYPES||[],tid=null;
+function load(){var a=EduAuth.allClients&&EduAuth.allClients().filter(function(c){return c.id===u.id})[0];return a||EduAuth.currentUser()||u}
+function lab(id){var t=T.filter(function(x){return x.id===id})[0];return t?t.label:id}
+function render(){var c=load(),D=c.documents||[],si=c.stageIndex||0,nm=c.name||'there';
+$('hi').innerHTML='Hello, <em style="color:#2f58c4">'+nm.split(' ')[0]+'</em>';$('av').textContent=nm.split(' ').map(function(p){return p[0]}).slice(0,2).join('').toUpperCase();
+$('stn').textContent=S[si]||'Getting started';
+$('tr').innerHTML='<div class="f" style="width:calc('+(S.length>1?si/(S.length-1)*100:0)+'% - 24px*'+(S.length>1?si/(S.length-1):0)+')"></div>'+S.map(function(s,i){return'<div class="st '+(i<si?'d':i==si?'n':'')+'"><i>'+(i<si?'\u2713':i+1)+'</i>'+s+'</div>'}).join('');
+var n=function(s){return D.filter(function(d){return d.status===s}).length};$('k1').textContent=n('verified');$('k2').textContent=n('pending');$('k3').textContent=n('rejected');$('k4').textContent=c.plan==='premium'?'Premium':'Free';
+var todo=D.filter(function(d){return d.status==='not_uploaded'||d.status==='rejected'});
+$('nx').innerHTML=(todo.length?todo.slice(0,4).map(function(d){return'<div class="dr"><span>'+(d.status==='rejected'?'Re-upload ':'Upload ')+lab(d.typeId)+'</span><a class="bt sm" href="#documents">Go &rarr;</a></div>'}).join(''):'<p style="color:#5b6578">You are all caught up. Your counselor will contact you with the next step.</p>')+'<div class="dr"><span>Talk to your counselor</span><a class="bt sm w" style="border:1.5px solid #d5def0;box-shadow:none" href="Appointment-form.html">Book</a></div>';
+$('dl').innerHTML=D.length?D.map(function(d){var up=d.status==='not_uploaded'||d.status==='rejected';return'<div class="dr"><div><b>'+lab(d.typeId)+'</b><p style="font-size:12px;color:#7a88a8">'+(d.fileName?d.fileName+(d.sizeLabel?' \u00b7 '+d.sizeLabel:''):'No file yet')+'</p>'+(d.status==='rejected'&&d.note?'<p style="font-size:12px;color:#b91c1c">'+d.note+'</p>':'')+'</div><div style="display:flex;gap:.7rem;align-items:center"><span class="ch '+d.status+'">'+d.status.replace('_',' ')+'</span>'+(up?'<button class="bt sm" data-t="'+d.typeId+'">Upload</button>':'')+'</div></div>'}).join(''):'<p style="color:#7a88a8">No document slots yet.</p>';
+var pf=[['Name',c.name],['Email',c.email],['Phone',c.phone],['Country',c.country],['Preferred destination',c.destination],['Plan',c.plan==='premium'?'Premium':'Free trial']];
+$('pf').innerHTML=pf.map(function(x){return'<div><span class="lb">'+x[0]+'</span><b>'+(x[1]||'\u2014')+'</b></div>'}).join('');
+try{var s=EduAuth.docCheckStatus(c.id);$('ck').textContent=s&&s.freeLeft!=null?s.freeLeft+' free check(s) left':(s&&s.hasPaid?'Access active':'Your first check may be free or paid, depending on your plan.')}catch(e){$('ck').textContent=''}}
+$('dl').onclick=function(e){var t=e.target.dataset.t;if(t){tid=t;$('fi').click()}};
+$('fi').onchange=function(){var f=this.files[0];if(!f||!tid)return;var fn=['uploadDocument','submitDocument','addDocument'].map(function(k){return EduAuth[k]}).filter(Boolean)[0];
+if(!fn){alert('Upload is not connected yet. Ask your developer to link EduAuth upload.');return}
+try{fn.call(EduAuth,u.id,tid,{fileName:f.name,file:f,sizeLabel:(f.size/1024<1024?Math.round(f.size/1024)+' KB':(f.size/1048576).toFixed(1)+' MB')})}catch(x){alert('Upload failed')}this.value='';render()};
+render()})();
+</script></body></html>

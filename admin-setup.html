@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Create admin account | Edu Abroad</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#0f2a57;color:#1f2937;margin:0;padding:20px}
+.box{max-width:480px;margin:0 auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{margin:0 0 4px;font-size:23px;color:#1b3168}p.s{margin:0 0 16px;color:#6b7280;font-size:14px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-top:12px}
+input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #d1d5db;border-radius:12px;margin-top:5px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#1b3168;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:14px;display:none}
+.no{background:#fef2f2;color:#991b1b}.ok{background:#ecfdf5;color:#065f46}.info{background:#eff6ff;color:#1e3a8a}
+.note{margin-top:14px;font-size:13px;color:#6b7280}a{color:#1b3168;font-weight:700}
+</style></head><body><div class="box">
+<h1>Create the admin account</h1>
+<p class="s">First-time setup. This works <b>only once</b>. After the first admin exists, nobody can sign up as admin again.</p>
+<div id="state" class="msg info" style="display:block">Checking...</div>
+<form id="f" style="display:none" autocomplete="off">
+  <label>Full name</label><input id="n" required autocomplete="name">
+  <label>Admin email</label><input id="e" type="email" required autocomplete="username">
+  <label>Phone (optional)</label><input id="p" type="tel" autocomplete="tel">
+  <label>Password (8+ characters)</label><input id="w" type="password" minlength="8" required autocomplete="new-password">
+  <label>Repeat password</label><input id="w2" type="password" minlength="8" required autocomplete="new-password">
+  <div id="codebox" style="display:none"><label>Setup code</label><input id="c" autocomplete="off"></div>
+  <button id="go" type="submit">Create admin account</button>
+  <div id="out" class="msg"></div>
+</form>
+<p class="note">Do this right after you deploy Code.gs, before you share the website. Afterwards you can delete this file.</p>
+</div>
+<script src="js/app-data.js"></script>
+<script>
+(function(){
+  var st=document.getElementById('state'),f=document.getElementById('f'),out=document.getElementById('out');
+  function show(el,cls,html){el.className='msg '+cls;el.style.display='block';el.innerHTML=html}
+  function closed(){f.style.display='none';show(st,'ok','<b>Admin sign-up is closed.</b> An admin account already exists. <a href="login.html">Go to login</a>')}
+  if(!EduAuth.cloud){show(st,'info','This website is in <b>demo mode</b> (no Google Sheet connected), so the demo admin already exists: <b>admin@eduabroad.com</b> / <b>Admin@123</b>. To use the Google Sheet, paste your Web app URL into <code>SHEETS_API_URL</code> in js/app-data.js. See SETUP-GOOGLE-SHEETS.md.');return}
+  /* ask the backend directly, so an OLD Code.gs (without admin sign-up) is recognised instead of looking "closed" */
+  fetch(EduAuth.sheetsUrl+(EduAuth.sheetsUrl.indexOf('?')>-1?'&':'?')+'action=ping',{redirect:'follow'}).then(function(r){return r.text()}).then(function(t){
+    var j;try{j=JSON.parse(t)}catch(e){j=null}
+    if(!j||!j.ok){show(st,'no','The Google Sheet backend did not answer correctly. Open <a href="check-setup.html">check-setup.html</a> to see what is wrong.');return}
+    if(!('adminSetupOpen' in j)){show(st,'no','The Code.gs deployed in Apps Script is an <b>old version</b> (it has no admin sign-up). Paste the newest <b>google-sheets/Code.gs</b> into Apps Script, then <b>Deploy &gt; Manage deployments &gt; pencil &gt; Version: New version &gt; Deploy</b>, and reload this page.');return}
+    if(!j.adminSetupOpen){closed();return}
+    st.style.display='none';f.style.display='block';
+    if(j.needsSetupCode)document.getElementById('codebox').style.display='block';
+  },function(){show(st,'no','Could not reach the Google Sheet backend. Open <a href="check-setup.html">check-setup.html</a> to see what is wrong.')});
+  f.onsubmit=function(ev){
+    ev.preventDefault();out.style.display='none';
+    var pw=document.getElementById('w').value;
+    if(pw!==document.getElementById('w2').value){show(out,'no','The two passwords are not the same.');return}
+    var b=document.getElementById('go');b.disabled=true;b.textContent='Creating...';
+    EduAuth.registerAdmin({name:document.getElementById('n').value.trim(),email:document.getElementById('e').value.trim(),phone:document.getElementById('p').value.trim(),password:pw,setupCode:document.getElementById('c').value}).then(function(r){
+      if(r&&r.ok){show(out,'ok','Admin account created. Opening the admin dashboard...');setTimeout(function(){location.replace('admin-dashboard.html')},900);return}
+      b.disabled=false;b.textContent='Create admin account';
+      if(r&&r.closed){closed();return}
+      show(out,'no',(r&&r.error)||'Something went wrong. Please try again.');
+    });
+  };
+})();
+</script></body></html>

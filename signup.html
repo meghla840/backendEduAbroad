@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up | Edu Abroad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:400 16px/1.6 Roboto,sans-serif;color:#fff;min-height:100vh;background:#12214b}
+.wrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.l{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:2.5rem 3rem;background:radial-gradient(circle at 80% 10%,rgba(0,162,232,.4),transparent 50%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/70px 70px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/70px 70px,linear-gradient(160deg,#2f58c4,#1c3168 55%,#12214b)}
+.l img{height:40px;width:auto;align-self:flex-start}.l h2{font:700 clamp(2.6rem,5vw,4.4rem)/1 'Cormorant Garamond',serif;margin-bottom:1rem}.l h2 em{background:linear-gradient(90deg,#d4f0ff,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}.l p{color:rgba(255,255,255,.8);max-width:26rem}
+.orb{position:absolute;right:-90px;bottom:-90px;width:380px;height:380px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);animation:sp 40s linear infinite}.orb::after{content:"\2708";position:absolute;left:50%;top:-14px;font-size:28px;color:#7fd6ff}
+.pts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}.pts span{padding:.4rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);font-size:13px;font-weight:700}
+.r{display:flex;align-items:center;justify-content:center;padding:2rem;background:#f4f7fc;color:#1c3168;position:relative}.home{position:absolute;top:1.4rem;right:1.6rem;font-weight:700;font-size:13px;color:#1c3168}
+.card{width:100%;max-width:400px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:99px;background:#e3ebf8;margin-bottom:1.8rem;position:relative}.tabs button{position:relative;z-index:1;border:0;background:none;padding:.7rem;border-radius:99px;font:700 14px Roboto,sans-serif;color:#5b6578;cursor:pointer;transition:.3s}.tabs button.on{color:#fff}.tabs i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:linear-gradient(135deg,#1c3168,#2f58c4);transition:transform .4s cubic-bezier(.16,1,.3,1)}.tabs.s i{transform:translateX(100%)}
+h1{font:700 2.6rem/1.05 'Cormorant Garamond',serif}.sub{color:#5b6578;margin:.4rem 0 1.4rem}
+form{display:grid;gap:.9rem}.sg{display:none}.s form .sg{display:grid;gap:.9rem}
+input{width:100%;font:inherit;padding:.95rem 1.1rem;border-radius:16px;border:1.5px solid #d5def0;background:#fff;color:#1c3168;outline:0;transition:.3s}input:focus{border-color:#00a2e8;box-shadow:0 0 0 4px rgba(0,162,232,.15)}
+button.go{border:0;cursor:pointer;font:800 14px Roboto,sans-serif;color:#fff;padding:1rem;border-radius:99px;background:linear-gradient(135deg,#00a2e8,#2f58c4);box-shadow:0 14px 28px rgba(0,162,232,.35);transition:.3s}button.go:hover{transform:translateY(-3px)}
+.er{min-height:1.3em;font-size:.9rem;color:#c0392b}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.l{padding:1.6rem;min-height:210px}.l h2{font-size:2.4rem}.l p,.pts{display:none}.orb{width:220px;height:220px}}
+</style></head><body data-m="s"><div class="wrap">
+<aside class="l"><img src="images/logo_white.png" alt="Edu Abroad"><div><h2>Your journey,<br><em>one place</em></h2><p>Track your application, upload documents and talk to your counselor from one simple portal.</p><div class="pts"><span>Application tracker</span><span>Document upload</span><span>Document check</span></div></div><div class="orb"></div></aside>
+<main class="r"><a class="home" href="index.html">&larr; Home</a><div class="card" id="cd"><div class="tabs" id="tb"><i></i><button class="on" data-m="l">Login</button><button data-m="s">Sign up</button></div>
+<h1 id="ti">Welcome <span style="font-style:italic;color:#2f58c4">back</span></h1><p class="sub" id="su">Log in to continue to your portal.</p>
+<form id="f"><div class="sg"><input name="n" placeholder="Full name"><input name="p" placeholder="Phone number"></div><input name="e" type="email" placeholder="Email" required><input name="w" type="password" placeholder="Password" required minlength="4"><p class="er" id="er"></p><button class="go" id="go">Login &rarr;</button></form></div></main></div>
+<script src="js/app-data.js"></script><script>
+var m='l',$=function(i){return document.getElementById(i)};
+$('tb').onclick=function(e){var k=e.target.dataset.m;if(!k)return;m=k;[].forEach.call($('tb').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.m==k)});$('tb').classList.toggle('s',k=='s');$('cd').classList.toggle('s',k=='s');$('go').innerHTML=k=='s'?'Create account &rarr;':'Login &rarr;';$('ti').innerHTML=k=='s'?'Create your <span style="font-style:italic;color:#2f58c4">account</span>':'Welcome <span style="font-style:italic;color:#2f58c4">back</span>';$('su').textContent=k=='s'?'Start tracking your journey in minutes.':'Log in to continue to your portal.';$('f').n.required=$('f').p.required=k=='s';$('er').textContent='';$('er').style.color=''};
+function dest(){var rd=new URLSearchParams(location.search).get('redirect');if(rd&&/^[A-Za-z0-9_-]+\.html$/.test(rd))return rd;return 'index.html'}
+function sfn(){for(var k in EduAuth){if(typeof EduAuth[k]=='function'&&/^(sign.?up|register|create.?(user|account|client)|add.?(user|client))/i.test(k))return k}}
+async function ok(r){if(r&&(r.error||r.ok===false||r.success===false))throw new Error(r.error||r.message||'')}
+$('f').onsubmit=async function(ev){ev.preventDefault();var f=ev.target,x=$('er'),b=$('go');x.textContent='';b.disabled=true;
+var d={name:f.n.value.trim(),phone:f.p.value.trim(),email:f.e.value.trim(),password:f.w.value};
+try{if(!window.EduAuth)throw new Error('js/app-data.js was not loaded. Open this page from your site folder.');
+if(m=='l'){await ok(await EduAuth.login(d.email,d.password))}
+else{var k=sfn();if(!k){console.log('EduAuth functions:',Object.keys(EduAuth));throw new Error('No sign-up function found in app-data.js (see browser console).')}
+var fn=EduAuth[k],r=fn.length>=3?await fn.call(EduAuth,d.name,d.email,d.password,d.phone):await fn.call(EduAuth,d);await ok(r);
+if(!(EduAuth.currentUser&&EduAuth.currentUser())){try{await ok(await EduAuth.login(d.email,d.password))}catch(_){b.disabled=false;$('tb').querySelector('[data-m=l]').click();$('er').style.color='#15803d';$('er').textContent='Account created. Please log in to continue.';return}}
+location.replace(new URLSearchParams(location.search).get('redirect')&&/^[A-Za-z0-9_-]+\.html$/.test(new URLSearchParams(location.search).get('redirect'))?new URLSearchParams(location.search).get('redirect'):'index.html');return}
+location.replace(dest())}catch(e){x.textContent=(e&&e.message)||(m=='l'?'Could not log in. Check your email and password.':'Could not create the account. This email may already be registered.');b.disabled=false}};
+if(document.body.dataset.m=='s'||location.hash=='#signup')document.querySelector('#tb button[data-m=s]').click();
+</script></body></html>
