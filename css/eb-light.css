@@ -1,0 +1,141 @@
+/* =====================================================================
+   EDU ABROAD — COLOUR BALANCE  (about 75% white / 25% navy)
+   Same pattern as index.html:
+     navy  -> hero, one call-to-action band, footer, mobile menu
+     white -> everything else (white / very pale blue, navy text)
+   Loaded LAST in <head> on every inner page. Delete the <link> to revert.
+   ===================================================================== */
+:root{
+  --ebw:#ffffff; --ebw2:#f5f8ff; --ebink:#14213d; --ebmute:#5b6578; --ebbd:#dbe5f5;
+  --ebnavy:#1c3168; --ebblue:#2f58c4; --ebsky:#00a2e8;
+  --ebdark:radial-gradient(circle at 88% -8%,rgba(0,162,232,.3),transparent 46%),radial-gradient(circle at 0 100%,rgba(47,88,196,.34),transparent 52%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/80px 80px,#1c3168;
+  --ebacc:#2f58c4;
+}
+@supports (color:color-mix(in srgb,red,blue)){:root{--ebacc:color-mix(in srgb,var(--a,#2f58c4) 55%,#1c3168)}}
+
+html body{background:#fff;color:var(--ebink);overflow-x:hidden}
+
+/* ---------- header ---------- */
+html body .bar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--ebbd);box-shadow:0 6px 20px rgba(28,49,104,.06)}
+
+/* ---------- typography on white ---------- */
+html body h1,html body h2,html body h3{color:var(--ebink)}
+html body em{background:linear-gradient(90deg,var(--ebsky),var(--ebblue));-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .k{color:#0a74b8}
+html body .lead{color:var(--ebmute)}
+html body .note{color:#7a88a8}
+html body .back{border-color:rgba(28,49,104,.3);color:var(--ebnavy)}
+html body .back:hover{background:rgba(28,49,104,.07)}
+
+/* buttons */
+html body .g{border-color:rgba(28,49,104,.35);color:var(--ebnavy)}
+html body .g:hover{background:rgba(28,49,104,.07)}
+html body .p{background:linear-gradient(135deg,var(--ebnavy),var(--ebblue));color:#fff;box-shadow:0 12px 26px rgba(28,49,104,.28)}
+html body .p u{background:#fff;color:var(--ebnavy)}
+
+/* cards */
+html body .gl{background:linear-gradient(135deg,#fff,#f3f7ff);border:1px solid var(--ebbd);box-shadow:0 12px 30px rgba(28,49,104,.08)}
+html body .gl:hover{border-color:var(--ebsky);background:linear-gradient(135deg,#fff,#eaf6ff);box-shadow:0 22px 44px rgba(0,162,232,.16)}
+html body .gl h3,html body .gl strong{color:var(--ebink)}
+html body .gl p{color:var(--ebmute)}
+html body .gl small{color:#0a74b8}
+html body .gl a.rd{color:var(--ebblue)}
+html body .gl .no2{color:var(--ebacc)}
+html body .ch span{background:#eef4ff;border-color:#d6e3fa;color:var(--ebnavy)}
+html body .big{color:var(--ebblue)}
+
+/* steps / tracks / timeline */
+html body .trk{border-top-color:#b9c6e2}
+html body .trk svg{background:#fff}
+html body .wy{border-top-color:var(--ebbd)}
+html body .wy:last-of-type{border-bottom-color:var(--ebbd)}
+html body .wy p,html body .ti p{color:var(--ebmute)}
+html body .no{background:linear-gradient(135deg,var(--ebblue),var(--ebsky));-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .tl::before{border-left-color:rgba(28,49,104,.3)}
+html body .tl>svg{background:#fff;color:var(--ebacc)}
+html body .ti::before{box-shadow:0 0 0 6px rgba(28,49,104,.08)}
+html body .mq{background:var(--ebw2);border-block-color:var(--ebbd)}
+html body .mq span{color:var(--ebnavy)}
+html body .mq b{color:var(--ebacc)}
+
+/* tickets / boarding pass / white cards on white page */
+html body .tk{background:#fff;border:1px solid var(--ebbd);box-shadow:0 18px 40px rgba(28,49,104,.12)}
+html body .tk:hover{box-shadow:0 30px 60px rgba(28,49,104,.2)}
+html body .fl svg{background:#fff}
+html body .pf::before,html body .pf::after{background:#fff;box-shadow:inset 0 0 0 1px var(--ebbd)}
+html body .bp{background:#fff;border:1px solid var(--ebbd);box-shadow:0 24px 50px rgba(28,49,104,.18)}
+html body .wc{background:#fff!important;border:1px solid var(--ebbd)!important;box-shadow:0 14px 34px rgba(28,49,104,.12)!important}
+html body .cta{background:linear-gradient(135deg,#fff,#eaf3ff);box-shadow:0 26px 56px rgba(4,10,30,.4)}
+
+/* checklist / progress / tabs / forms */
+html body .ckh h3{color:var(--ebink)}
+html body .ckh p{color:var(--ebmute)}
+html body .ck{border:1px solid var(--ebbd);box-shadow:0 8px 20px rgba(28,49,104,.07)}
+html body .pg{background:#e3eaf6}
+html body .rg{background:conic-gradient(var(--ebsky) calc(var(--p)*1%),#dfe6f5 0)}
+html body .rg b{background:#fff;color:var(--ebnavy)}
+html body .tb button{color:var(--ebnavy);background:#eef4ff;border-color:#d6e3fa}
+html body .tb button.on{background:linear-gradient(135deg,#00a2e8,#2f58c4);border-color:transparent;color:#fff}
+html body .fm input,html body .fm select,html body .fm textarea{color:var(--ebink);background:#fff;border-color:#cfd9ee}
+html body .fm input:focus,html body .fm select:focus,html body .fm textarea:focus{background:#fff;border-color:var(--ebsky);box-shadow:0 0 0 4px rgba(0,162,232,.12)}
+html body .fm ::placeholder{color:#8a96b3}
+html body .err{color:#c0392b}
+html body details p{color:var(--ebmute)}
+html body details summary::after{color:var(--ebblue)}
+
+/* sticky tab strip under the header */
+html body .sw{background:rgba(255,255,255,.94);border-bottom:1px solid var(--ebbd)}
+html body .sw a{color:var(--ebnavy);border-color:#d6e3fa}
+html body .sw a:hover{background:#eef4ff}
+html body .sw a.on{background:var(--a,#8fb0ff);color:#14244f;border-color:transparent}
+
+/* document-check result block */
+html body .rs-ld{background:var(--ebw2);border-color:#c6d4ef}
+html body .rs-lb{background:#e3eaf6}
+html body .rs-pl{color:var(--ebblue)}
+html body .rs-col,html body .rs-pw{background:#fff;border-color:var(--ebbd);box-shadow:0 10px 26px rgba(28,49,104,.07)}
+html body .rs h4{color:#0a74b8}
+html body .rs-td{background:#f7faff;border-color:var(--ebbd)}
+html body .rs-td p{color:var(--ebmute)}
+html body .rs-no{color:var(--ebmute)}
+html body .rs-chips span{background:rgba(31,157,107,.1);border-color:rgba(31,157,107,.45);color:#14653f}
+html body .rs-st::before{border-left-color:rgba(28,49,104,.3)}
+html body .rs-st li span{color:#fff;box-shadow:0 0 0 5px #fff}
+
+/* light bands that already exist stay light but blend with the white page */
+html body div.lb{background-color:var(--ebw2);background-image:none;margin:1rem 0}
+
+/* ---------- NAVY (the 25%) ---------- */
+/* hero: full-bleed navy band, keeps white text */
+html body .hero{position:relative;isolation:isolate;padding:3.2rem 0 3rem;margin-bottom:1rem}
+html body .hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--ebdark)}
+html body .ph{background:linear-gradient(135deg,var(--b,#2f58c4),var(--n,#1c3168))}
+html body .ph::after{background:none}
+html body .ph h1,html body .ph h2,html body .ph h3,html body .hero h1,html body .hero h2,html body .hero h3{color:#fff}
+html body .ph em,html body .hero em{background:linear-gradient(90deg,#d4f0ff,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .ph .k,html body .hero .k{color:var(--a,#7fd6ff)}
+html body .hero .k{color:#7fd6ff}
+html body .ph .lead,html body .hero .lead{color:rgba(255,255,255,.86)}
+html body .ph .g,html body .hero .g{border-color:rgba(255,255,255,.6);color:#fff}
+html body .ph .g:hover,html body .hero .g:hover{background:rgba(255,255,255,.16)}
+html body .ph .p,html body .hero .p{background:#fff;color:var(--ebnavy);box-shadow:0 14px 30px rgba(4,10,30,.35)}
+html body .ph .p u,html body .hero .p u{background:linear-gradient(135deg,var(--ebnavy),var(--ebblue));color:#fff}
+html body .hero .gl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:none}
+html body .hero .gl h3,html body .hero .gl strong{color:#fff}
+html body .hero .gl p{color:rgba(255,255,255,.78)}
+html body .hero .gl small{color:#7fd6ff}
+html body .hero .back{border-color:rgba(255,255,255,.35);color:#fff}
+
+/* call-to-action band (navy, full width) */
+html body .sec:has(>.cta){position:relative;isolation:isolate;padding:3.4rem 0;margin:2rem 0 0}
+html body .sec:has(>.cta)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--ebdark)}
+
+/* footer stays navy */
+html body .ft{margin-top:0}
+
+/* inherited text inside the navy zones stays white */
+html body .ph,html body .hero{color:#fff}
+html body .ph .mc strong,html body .ph .mc small{color:#fff}
+html body .ph .mc small{color:var(--a,#7fd6ff)}
+/* the closed side menu must not leak its shadow onto the page edge */
+html body #mm:not(.active){box-shadow:none}

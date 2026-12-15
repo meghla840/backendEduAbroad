@@ -388,6 +388,103 @@ body{background:radial-gradient(circle at 88% -6%,rgba(0,162,232,.3),transparent
 .note-strip,.field-row,.ref-banner,.success-banner,.summary-bar{border-radius:20px!important}
 @media(max-width:760px){.welcome-card{padding:1.8rem 1.4rem!important}}
 </style>
+<style id="eb-dc-light">
+/* ===== Document check: white page, navy hero + footer, clearly readable results ===== */
+html body{background:#fff!important;color:#14213d!important}
+html body .bar{background:rgba(255,255,255,.96);border-bottom:1px solid #dbe5f5;box-shadow:0 6px 20px rgba(28,49,104,.06)}
+html body .page-intro{padding-top:28px!important}
+
+/* hero (navy) */
+html body .welcome-card{background:radial-gradient(circle at 92% 0,rgba(0,162,232,.4),transparent 50%),linear-gradient(135deg,#1c3168,#12214b)!important;border:0!important;color:#fff;box-shadow:0 26px 56px rgba(28,49,104,.28)!important}
+html body .welcome-text h1{color:#fff}
+html body .welcome-text .sub{color:rgba(255,255,255,.9)!important}
+
+/* cards */
+html body .card{background:#fff!important;border:1px solid #dbe5f5!important;box-shadow:0 18px 40px rgba(28,49,104,.09)!important;color:#14213d}
+html body .eyebrow{font-size:13px;color:#1c3168!important}
+html body .hint,html body .note-strip,html body #dropzone .sub-line{color:#475569}
+html body #dropzone{background:#f5f8ff!important;border-color:#a9bce0!important}
+html body #dropzone .main-line{color:#14213d}
+html body #fileList li{background:#f5f8ff;border-color:#dbe5f5;color:#14213d}
+html body #fileList li .name{color:#14213d}
+html body #fileList li .status{color:#475569}
+html body #fileList li.is-ref{background:#eaf1ff;border-color:#2f58c4}
+html body .ref-banner{background:#eaf1ff;border-color:#bcd0f5;color:#14244f;font-size:14.5px}
+
+/* success banner */
+html body .success-banner{background:#e7f8ee;border:1px solid #9ddbb5;color:#14653f;font-size:15px}
+
+/* summary pills */
+html body .summary-bar{gap:12px;margin-bottom:1.6rem}
+html body .pill{font-size:14.5px;font-weight:700;padding:10px 18px;border:1px solid transparent}
+html body .pill.ok{background:#e7f8ee;color:#14653f;border-color:#9ddbb5}
+html body .pill.bad{background:#fdecec;color:#a11d1d;border-color:#f3b0b0}
+html body .pill.warn{background:#fff4d6;color:#8a5200;border-color:#f1cf7a}
+html body .pill.neutral{background:#f1f5fb;color:#334155;border-color:#cdd9ee}
+html body .pill .countnum{font-size:1.15em;font-weight:900}
+
+/* field rows */
+html body .field-row{background:#fff;border:1px solid #dbe5f5;border-left:6px solid #94a3b8;border-radius:16px!important;margin-bottom:14px;box-shadow:0 6px 16px rgba(28,49,104,.05)}
+html body .field-row:has(.stamp.match){border-left-color:#16a34a}
+html body .field-row.mismatch{border-color:#f3b0b0;border-left-color:#dc2626}
+html body .field-row.ref-missing{border-color:#f1cf7a;border-left-color:#f59e0b}
+html body .field-head{background:#fff;padding:16px 18px}
+html body .field-head:hover{background:#f5f8ff}
+html body .field-row.mismatch .field-head{background:#fff5f5}
+html body .field-row.ref-missing .field-head{background:#fffaeb}
+html body .field-head .fname{font-size:16.5px;font-weight:700;color:#14213d}
+html body .stamp{font-size:12px;font-weight:800;padding:6px 14px;border:1px solid transparent}
+html body .stamp.match{background:#e7f8ee;color:#14653f;border-color:#9ddbb5}
+html body .stamp.mismatch{background:#fdecec;color:#a11d1d;border-color:#f3b0b0}
+html body .stamp.warn{background:#fff4d6;color:#8a5200;border-color:#f1cf7a}
+html body .stamp.single{background:#f1f5fb;color:#334155;border-color:#cdd9ee}
+html body .chevron{color:#475569}
+html body .field-row.open .field-body{padding:4px 18px 18px;border-top:1px solid #e6edf8}
+
+/* detail table */
+html body table.detail{font-size:14.5px;margin-top:8px}
+html body table.detail td{padding:11px 10px;border-top:1px solid #e6edf8;color:#14213d}
+html body table.detail td.fname-cell{display:table-cell;color:#475569;font-size:13.5px;width:42%;word-break:break-word}
+html body table.detail td.val-cell{color:#14213d;font-size:14.5px;font-weight:600;word-break:break-word}
+html body table.detail td.val-cell.missing{color:#64748b;font-style:italic;font-weight:400}
+html body tr.refrow td{background:#eaf1ff}
+html body tr.refrow td.fname-cell{color:#14244f;font-weight:700}
+html body tr.diff td{background:#fff1f1}
+html body tr.diff td.val-cell{color:#b91c1c;font-weight:800}
+html body tr.diff td.fname-cell{color:#b91c1c;font-weight:700}
+html body .mini-ref-tag{background:#1c3168;color:#fff;font-size:10.5px;padding:2px 8px;margin-left:6px}
+
+/* mismatch summary */
+html body #mismatchSummary{margin-top:2rem}
+html body #mismatchSummary h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#14213d;margin:1.4rem 0 .7rem}
+html body .mm-item{background:#fff5f5;border:1px solid #f3b0b0;border-left:6px solid #dc2626;border-radius:14px;padding:13px 16px;margin-bottom:10px;color:#334155;font-size:14.5px;line-height:1.55}
+html body .mm-item.warn{background:#fffaeb;border-color:#f1cf7a;border-left-color:#f59e0b}
+html body .mm-item b{color:#14213d}
+html body .mm-item .dot{display:none}
+
+/* raw text */
+html body .rawtoggle summary{color:#1c3168;font-size:14px;font-weight:700}
+html body .rawblock{background:#f5f8ff;border-color:#dbe5f5;color:#334155;font-size:13px;line-height:1.55}
+html body .rawblock b{color:#14213d}
+
+/* lock/other text safety */
+html body .card h3,html body .card h2,html body .card p{color:inherit}
+html body .ft{margin-top:3rem}
+html body a{text-decoration:none}
+html body #mm:not(.active){box-shadow:none}
+html body .ft a,html body .fb a{color:inherit}
+html body .stamp{white-space:nowrap}
+html body .stamp svg,html body .stamp i{width:13px;height:13px;flex:none}
+html body .pill svg,html body .success-banner svg{width:18px;height:18px;flex:none}
+@media(max-width:600px){
+  html body .field-head{padding:14px}
+  html body .field-head>span:last-child{gap:6px!important}
+  html body .stamp{font-size:11px;padding:5px 10px}
+  html body table.detail td{display:block;width:100%!important;padding:6px 8px;border-top:0}
+  html body table.detail tr{display:block;padding:6px 0;border-top:1px solid #e6edf8}
+  html body table.detail td.fname-cell{display:block}
+}
+</style>
 </head>
 <body class="bg-white">
 <header class="bar"><a class="bk" id="dcb" href="client-dashboard.html">&larr; Back</a><a href="index.html"><img src="images/logo_Black.png" alt="Edu Abroad"></a><button id="mt" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><rect class="hl l1" x="4" y="6" width="16" height="2" rx="1" fill="currentColor"/><rect class="hl l2" x="4" y="11" width="16" height="2" rx="1" fill="currentColor"/><rect class="hl l3" x="4" y="16" width="16" height="2" rx="1" fill="currentColor"/></svg></button></header><div id="mo"></div><aside id="mm"><div class="mh"><img src="images/logo_white.png" alt="Edu Abroad"><button id="mc" aria-label="Close menu">&times;</button></div>
@@ -434,23 +531,6 @@ body{background:radial-gradient(circle at 88% -6%,rgba(0,162,232,.3),transparent
 </div>
 
 <div class="container">
-
-
-  <section class="card-section" id="lockSection" style="display:none;">
-    <div class="card" style="text-align:center;">
-      <div style="width:56px;height:56px;border-radius:50%;background:var(--danger-bg);color:var(--danger);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px;">
-        <i class="fa-solid fa-lock"></i>
-      </div>
-      <h3 style="margin:0 0 .6rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:var(--dark);" id="lockTitle">Your free document check has been used</h3>
-      <p class="sub" style="max-width:52ch;margin:0 auto 1.4rem;">Every account gets <b style="color:var(--dark);">one free verification</b>. To run more cross-checks, pay <b style="color:var(--dark);">৳100 for 4 checks</b> (viewing your past results is always free), or upgrade to <b style="color:var(--dark);">Premium</b> for unlimited checks.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <button id="payUnlockBtn" style="display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;background:var(--primary);color:#fff;padding:13px 28px;border-radius:50px;font-size:14.5px;font-weight:700;font-family:inherit;transition:background .2s ease, transform .2s ease;">
-          <i class="fa-solid fa-mobile-screen-button"></i> Pay ৳100 for 4 Checks (bKash/Nagad)
-        </button>
-        <a href="client-dashboard.html#membership" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--primary);border:2px solid var(--primary);padding:11px 26px;border-radius:50px;font-size:14.5px;font-weight:700;text-decoration:none;transition:background .2s ease;">Upgrade to Premium (Unlimited)</a>
-      </div>
-    </div>
-  </section>
 
   <section class="card-section" id="uploadSection">
     <div class="card">
@@ -515,7 +595,7 @@ body{background:radial-gradient(circle at 88% -6%,rgba(0,162,232,.3),transparent
                 <a href="index.html" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">Home</a>
                 <a href="document-check.html" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">Document Check</a>
                 <a href="index.html#eligibility-section" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">Eligibility Checker</a>
-                <a href="client-dashboard.html" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">Premium / My Portal</a>
+                <a href="client-dashboard.html" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">My Portal</a>
                 <a href="contact.html" class="block text-gray-400 hover:text-brand-400 hover:translate-x-1 transition-all duration-300">Contact</a>
             </div>
         </div>
@@ -571,67 +651,26 @@ if (currentUser) {
 }
 
 function hasAccess(){
-  var status = EduAuth.docCheckStatus(currentUser.id);
-  return status.ok && status.canRun;
+  // Document check is free for everyone
+  return true;
 }
 
 function renderAcctBar(){
   if (!currentUser) return;
-  var status = EduAuth.docCheckStatus(currentUser.id);
   const pill = document.getElementById('memberPill');
   const pillText = document.getElementById('memberPillText');
 
-  if (status.unlimited){
-    pill.className = 'member-pill premium';
-    pill.querySelector('i').className = 'fa-solid fa-crown';
-    pillText.textContent = currentUser.name + (currentUser.role === 'admin' ? ' · Admin (Unlimited)' : ' · Premium (Unlimited)');
-  } else if (status.freeAvailable){
-    pill.className = 'member-pill free';
-    pill.querySelector('i').className = 'fa-solid fa-gift';
-    pillText.textContent = currentUser.name + ' · 1 free check left';
-  } else if (status.credits > 0){
-    pill.className = 'member-pill premium';
-    pill.querySelector('i').className = 'fa-solid fa-coins';
-    pillText.textContent = currentUser.name + ' · ' + status.credits + ' paid check(s) left';
-  } else {
-    pill.className = 'member-pill free';
-    pill.querySelector('i').className = 'fa-solid fa-triangle-exclamation';
-    pillText.textContent = currentUser.name + ' · free check used';
-  }
+  pill.className = 'member-pill free';
+  pill.querySelector('i').className = 'fa-solid fa-gift';
+  pillText.textContent = currentUser.name + ' \u00b7 Free for everyone';
 }
 function escapeHtmlSafe(s){
   return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function applyAccessGate(){
-  const lockSection = document.getElementById('lockSection');
-  const uploadSection = document.getElementById('uploadSection');
-  const resultsEl = document.getElementById('results');
-  if (hasAccess()){
-    lockSection.style.display = 'none';
-    uploadSection.style.display = 'block';
-  } else {
-    lockSection.style.display = 'block';
-    uploadSection.style.display = 'none';
-    resultsEl.style.display = 'none';
-    resultsEl.classList.remove('show');
-  }
+  document.getElementById('uploadSection').style.display = 'block';
   renderAcctBar();
-}
-
-var payUnlockBtn = document.getElementById('payUnlockBtn');
-if (payUnlockBtn) {
-  payUnlockBtn.addEventListener('click', function () {
-    EduPayment.open({
-      title: 'Unlock 4 More Checks',
-      subtitle: 'Pay ৳100 via bKash or Nagad to unlock 4 more document cross-checks.',
-      amount: EduAuth.DOC_CHECK_PRICE_BDT,
-      onConfirm: function () {
-        EduAuth.payForDocCheck(currentUser.id);
-        applyAccessGate();
-      }
-    });
-  });
 }
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -1005,7 +1044,6 @@ runBtn.addEventListener('click', async () => {
 
     // Consume the free check / a paid credit now that a run has completed successfully
     // (admins and premium users are unlimited and untouched by this call)
-    EduAuth.consumeDocCheck(currentUser.id);
   }catch(err){
     alert('There was a problem reading one of the files: ' + err.message);
   }finally{

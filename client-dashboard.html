@@ -56,7 +56,7 @@ $('nx').innerHTML=(todo.length?todo.slice(0,4).map(function(d){return'<div class
 $('dl').innerHTML=D.length?D.map(function(d){var up=d.status==='not_uploaded'||d.status==='rejected';return'<div class="dr"><div><b>'+lab(d.typeId)+'</b><p style="font-size:12px;color:#7a88a8">'+(d.fileName?d.fileName+(d.sizeLabel?' \u00b7 '+d.sizeLabel:''):'No file yet')+'</p>'+(d.status==='rejected'&&d.note?'<p style="font-size:12px;color:#b91c1c">'+d.note+'</p>':'')+'</div><div style="display:flex;gap:.7rem;align-items:center"><span class="ch '+d.status+'">'+d.status.replace('_',' ')+'</span>'+(up?'<button class="bt sm" data-t="'+d.typeId+'">Upload</button>':'')+'</div></div>'}).join(''):'<p style="color:#7a88a8">No document slots yet.</p>';
 var pf=[['Name',c.name],['Email',c.email],['Phone',c.phone],['Country',c.country],['Preferred destination',c.destination],['Plan',c.plan==='premium'?'Premium':'Free trial']];
 $('pf').innerHTML=pf.map(function(x){return'<div><span class="lb">'+x[0]+'</span><b>'+(x[1]||'\u2014')+'</b></div>'}).join('');
-try{var s=EduAuth.docCheckStatus(c.id);$('ck').textContent=s&&s.freeLeft!=null?s.freeLeft+' free check(s) left':(s&&s.hasPaid?'Access active':'Your first check may be free or paid, depending on your plan.')}catch(e){$('ck').textContent=''}}
+$('ck').textContent='Free for everyone — unlimited checks.'}
 $('dl').onclick=function(e){var t=e.target.dataset.t;if(t){tid=t;$('fi').click()}};
 $('fi').onchange=function(){var f=this.files[0];if(!f||!tid)return;var fn=['uploadDocument','submitDocument','addDocument'].map(function(k){return EduAuth[k]}).filter(Boolean)[0];
 if(!fn){alert('Upload is not connected yet. Ask your developer to link EduAuth upload.');return}
