@@ -98,8 +98,8 @@ var CLIENT_CAN_SEE = ['id', 'role', 'name', 'email', 'phone', 'country', 'destin
 var COMPANY_DEFAULTS = [
   { key: 'companyName', value: 'Edu Abroad Limited', label: 'Company name', group: 'about' },
   { key: 'email', value: 'info@eduabroad.com.bd', label: 'Public email', group: 'contact' },
-  { key: 'phone', value: '+880 1401-184949', label: 'Public phone', group: 'contact' },
-  { key: 'address', value: 'Gulshan, Dhaka, Bangladesh', label: 'Office address', group: 'contact' },
+  { key: 'phone', value: '+8809643212223', label: 'Public phone', group: 'contact' },
+  { key: 'address', value: 'Sahajadpur, Confidence Center, Tower 2, Flat 11 - ABC, Dhaka, Bangladesh', label: 'Office address', group: 'contact' },
   { key: 'foundedYear', value: '2016', label: 'Founded (year)', group: 'stats' },
   { key: 'studentsPlaced', value: '10,000+', label: 'Students placed', group: 'stats' },
   { key: 'visaSuccessRate', value: '98%', label: 'Visa success rate', group: 'stats' },
