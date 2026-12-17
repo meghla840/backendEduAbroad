@@ -193,12 +193,12 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 document.querySelectorAll('.tk').forEach(c=>{const p=c.querySelector('.fl svg');if(!p)return;c.addEventListener('pointerenter',()=>{p.style.animation='none';p.getBoundingClientRect();p.style.animation='fly 12s linear forwards'});c.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')p.style.animationPlayState='paused'})});const P=document.getElementById('paths'),U=document.getElementById('uu'),K=document.getElementById('pick');var uu=location.hash=='#uucan';function sync(){P.hidden=uu;U.hidden=!uu}document.addEventListener('click',function(e){var a=e.target.closest('a[href="#uucan"],a[href="#pick"]');if(!a)return;e.preventDefault();uu=a.getAttribute('href')=='#uucan';sync();K.scrollIntoView({behavior:'smooth'})});sync();if(uu&&location.hash)K.scrollIntoView();</script><script>
 (function(){
   var host=document.getElementById('vs');if(!host)return;
-  var S=[{c:'#44606c',t:['Application to','the University.']},{c:'#3ba3ae',t:['Offer letter','from the university']},{c:'#3aa655',t:['Pre-CAS interview','(if applicable)']},{c:'#dd4f63',t:['Tuition fees','payment']},{c:'#ef8a5f',t:['CAS letter','from the university']},{c:'#f0b04f',t:['Visa application through','VPS & get the visa.']}];
+  var S=[{c:'#44606c',t:['Choose the','destination']},{c:'#3ba3ae',t:['Apply to','the university']},{c:'#3aa655',t:['Meet the','requirements']},{c:'#dd4f63',t:['Get offer','letter']},{c:'#ef8a5f',t:['Pay the','tuition fees']},{c:'#f0b04f',t:['Apply for','visa']}];
   var CX=300,CY=280,R=132,PW=240,PH=66,DR=58,rad=Math.PI/180,f=function(n){return Math.round(n*100)/100},per=100/6,i0;
   var P=[[34,70,'L'],[4,280,'L'],[34,490,'L'],[326,490,'R'],[356,280,'R'],[326,70,'R']];
   var info=P.map(function(p,i){return{cx:p[2]=='L'?p[0]+PW-33:p[0]+33,cy:p[1],a:-120-60*i,x:p[0],side:p[2]}});
   function arc(r,a,h){var s=a+h,e=a-h;return'M'+f(CX+r*Math.cos(s*rad))+' '+f(CY+r*Math.sin(s*rad))+' A'+r+' '+r+' 0 0 0 '+f(CX+r*Math.cos(e*rad))+' '+f(CY+r*Math.sin(e*rad))}
-  var svg='<svg class="vs-svg" viewBox="0 0 600 560" role="img" aria-label="Student visa steps: 1 Application to the university, 2 Offer letter, 3 Pre-CAS interview if applicable, 4 Tuition fees payment, 5 CAS letter, 6 Visa application and visa">';
+  var svg='<svg class="vs-svg" viewBox="0 0 600 560" role="img" aria-label="Student visa steps: 1 Choose the destination, 2 Apply to the university, 3 Meet the requirements, 4 Get offer letter, 5 Pay the tuition fees, 6 Apply for visa">';
   svg+='<defs><radialGradient id="vsd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe3ee"/></radialGradient><linearGradient id="vst" gradientUnits="userSpaceOnUse" x1="'+(CX+R)+'" y1="'+CY+'" x2="'+f(CX+R*Math.cos(24*rad))+'" y2="'+f(CY+R*Math.sin(24*rad))+'"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#7fd6ff" stop-opacity="0"/></linearGradient>';
   info.forEach(function(o,i){svg+='<clipPath id="vsc'+i+'"><rect x="'+o.x+'" y="'+(o.cy-PH/2)+'" width="'+PW+'" height="'+PH+'" rx="'+(PH/2)+'"/></clipPath>'});
   svg+='</defs>';
@@ -245,4 +245,5 @@ document.querySelectorAll('.tk').forEach(c=>{const p=c.querySelector('.fl svg');
   host.addEventListener('pointermove',function(e){if(e.pointerType=='touch')return;var r=host.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;T.style.transform='rotateY('+f(x*9)+'deg) rotateX('+f(-y*7)+'deg)'});
   host.addEventListener('pointerleave',function(){T.style.transform=''});
 })();
-</script></body></html>
+</script><script src="js/eb-back.js"></script>
+</body></html>

@@ -211,4 +211,5 @@ function shut(){R.classList.remove('on');R.innerHTML='';document.body.style.over
 R.onclick=function(e){if(e.target===R||e.target.closest('.rdx'))shut()};addEventListener('keydown',function(e){if(e.key=='Escape')shut()});draw();
 /* a link like blog.html#post_4 opens that post straight away */
 var hp=location.hash.length>1?find(decodeURIComponent(location.hash.slice(1))):null;if(hp)openPost(hp);
-</script></body></html>
+</script><script src="js/eb-back.js"></script>
+</body></html>

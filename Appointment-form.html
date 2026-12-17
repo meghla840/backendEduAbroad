@@ -168,7 +168,6 @@ html body .ap{background:#fff;border:1px solid var(--ebbd);box-shadow:0 24px 50p
 html body .ap h2{color:var(--ebink)}
 html body .ap input,html body .ap select,html body .ap textarea{background:#fff;border-color:#cfd9ee;color:var(--ebink)}
 html body .ap .lb{background:none;margin:0 0 .4rem;color:#7a88a8}
-html body .bk{color:#fff}
 </style>
 </head><body><script>document.documentElement.className="js"</script><header class="bar"><a class="bk" href="index.html">&larr; Back</a><a href="index.html"><img src="images/logo_Black.png" alt="Edu Abroad"></a><button id="mt" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24"><rect class="hl l1" x="4" y="6" width="16" height="2" rx="1" fill="currentColor"/><rect class="hl l2" x="4" y="11" width="16" height="2" rx="1" fill="currentColor"/><rect class="hl l3" x="4" y="16" width="16" height="2" rx="1" fill="currentColor"/></svg></button></header><div id="mo"></div><aside id="mm"><div class="mh"><img src="images/logo_white.png" alt="Edu Abroad"><button id="mc" aria-label="Close menu">&times;</button></div>
 <div id="mgr" class="mg" hidden><b id="mga"></b><div><small>Welcome back</small><strong id="mgn"></strong></div></div>
@@ -205,4 +204,5 @@ $('go').disabled=true;var rec={name:r.name,phone:r.phone,email:r.email||r.phone,
 try{var k=window.EduAuth&&afn();if(k){var res=EduAuth[k](rec);if(res&&res.error)throw new Error(res.error);done(r,false)}
 else{console.log('Appointment function not found in EduAuth',window.EduAuth&&Object.keys(EduAuth));location.href='mailto:info@eduabroad.com.bd?subject='+encodeURIComponent('Appointment request: '+r.topic)+'&body='+encodeURIComponent('Name: '+r.name+'\nPhone: '+r.phone+'\nEmail: '+r.email+'\nInterest: '+r.topic+'\nDate: '+r.date+'\nTime: '+r.time);done(r,true)}}
 catch(e){x.textContent=e.message||'Could not send. Please try again.';$('go').disabled=false}};
-</script></body></html>
+</script><script src="js/eb-back.js"></script>
+</body></html>

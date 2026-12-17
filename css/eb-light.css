@@ -139,3 +139,26 @@ html body .ph .mc strong,html body .ph .mc small{color:#fff}
 html body .ph .mc small{color:var(--a,#7fd6ff)}
 /* the closed side menu must not leak its shadow onto the page edge */
 html body #mm:not(.active){box-shadow:none}
+
+/* back button: transparent background, no border */
+html body .bk{background:transparent!important;color:var(--ebnavy)!important;border:0!important;box-shadow:none!important}
+html body .bk:hover{background:transparent!important;color:var(--ebblue)!important}
+
+/* navy process band (EB pages): keep text readable on dark */
+html body .sec:has(#stl) h2,html body .sec:has(.stl) h2{color:#fff}
+html body .sec:has(.stl) .k{color:#7fd6ff}
+html body .sec:has(.stl) .lead{color:rgba(255,255,255,.86)}
+html body .sec:has(.stl) h2 em{background:linear-gradient(90deg,#d4f0ff,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body .sti h3{color:#fff}
+html body .sti p{color:rgba(255,255,255,.86)}
+html body .svd h3,html body .svd p{color:#fff}
+
+/* fee breakdown card on white */
+html body .fee .row{border-bottom-color:#e6edf8;color:#334155}
+html body .fee .row span{color:#334155}
+html body .fee b{color:#1c3168}
+html body .fee h4{color:#0a74b8}
+html body .fee .k{color:#0a74b8}
+html body .fee h3,html body .fee h4+*{color:inherit}
+html body .dis{color:#64748b}
+html body .gtee q{color:var(--ebink)}
