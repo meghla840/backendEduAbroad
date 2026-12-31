@@ -18,7 +18,7 @@
 
   /* >>> PASTE YOUR GOOGLE APPS SCRIPT "WEB APP URL" BETWEEN THE QUOTES (it ends with /exec).
          Leave it empty ("") to keep running in demo mode. <<< */
-  var SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbxH-o33sJusWyMXhDm0NyHmULh8gfm-IqfBF8Jl5FEVkE6NIbOX9c-QlmTmcLYqP-zAbw/exec";
+  var SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwx8M2b-jp8Cj6VOE3w3J-TbOQ29dSDzw5KhUjjER-8bUwR7ADPNIY8AzijIKI7XMgl/exec";
   if (window.EDU_SHEETS_URL) SHEETS_API_URL = String(window.EDU_SHEETS_URL);
   SHEETS_API_URL = SHEETS_API_URL.trim();
   var CLOUD = !!SHEETS_API_URL;
